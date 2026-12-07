@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Colour Clash</title>
+<meta name="description" content="Tap the ink, not the word. A quick attention game. Works offline.">
+<meta name="theme-color" content="#1C2130">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Colour Clash">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Home -->
+<section id="home" class="screen active">
+  <a class="all-games" href="https://vinayakj009.github.io/">← All games</a>
+  <button id="gearBtn" class="icon-btn gear-btn" aria-label="Settings">⚙️</button>
+  <header class="home-head">
+    <div class="logo" aria-hidden="true"><span style="color:#4DA3FF">RED</span><span style="color:#FFDA1A">BLUE</span></div>
+    <h1>Colour Clash</h1>
+    <p class="tagline">Tap the ink, not the word.</p>
+  </header>
+  <div class="level-card">
+    <div class="level-label">Level</div>
+    <div class="level-line"><span id="homeLevel" class="level-num">1</span><span class="level-of">of 50</span></div>
+    <div id="homeLevelNote" class="level-note"></div>
+  </div>
+  <button id="startBtn" class="big-btn">Play ▶</button>
+  <button id="homeStats" class="home-stats" aria-label="Open stats">
+    <div>Best score <b id="statBest">0</b> · Highest level <b id="statHigh">1</b></div>
+    <div>Best streak <b id="statStreak">0</b> · <span id="statToday">Today: 0 min played</span></div>
+  </button>
+</section>
+
+<!-- Play -->
+<section id="play" class="screen">
+  <div class="topbar">
+    <button id="homeBtn" class="icon-btn" aria-label="Stop playing">🏠</button>
+    <div class="timer">
+      <div class="timer-track"><div id="timerBar" class="timer-bar"></div></div>
+      <div id="timerText" class="timer-text">45</div>
+    </div>
+    <div id="levelBadge" class="level-badge">L1</div>
+  </div>
+  <div class="statusbar">
+    <div class="score">⭐ <span id="scoreText">0</span></div>
+    <div id="streak" class="streak">🔥 <span id="streakNum">0</span><span class="row-word"> in a row</span></div>
+    <button id="upBtn" class="up-btn" hidden>↑ Level 2</button>
+    <div id="nextNote" class="next-note"></div>
+  </div>
+  <div id="field" class="field">
+    <div id="practiceNote" class="practice-note" hidden>Practice: no clock. Tap the colour of the ink.</div>
+    <div id="ruleBadge" class="rule-badge rule-ink">🎨 INK</div>
+    <div id="card" class="card rule-ink">
+      <div id="word" class="word">RED</div>
+      <div id="wordSym" class="word-sym"></div>
+      <div id="tick" class="tick">✓</div>
+    </div>
+    <div class="window-track" id="windowTrack"><div id="windowBar" class="window-bar"></div></div>
+    <div id="message" class="message"></div>
+    <div id="float" class="float"></div>
+    <div id="burst" class="burst"></div>
+  </div>
+  <div id="btns" class="btns"></div>
+</section>
+
+<!-- Run summary -->
+<section id="summary" class="screen">
+  <div class="summary-card">
+    <div id="sumEmoji" class="overlay-emoji">⏱</div>
+    <h2 id="sumTitle">Time's up!</h2>
+    <div class="sum-score"><span id="sumScore">0</span><small>points</small></div>
+    <div id="sumBadges" class="sum-badges"></div>
+    <dl class="sum-grid">
+      <div><dt>Level reached</dt><dd id="sumLevel">1</dd></div>
+      <div><dt>Cards answered</dt><dd id="sumCards">0</dd></div>
+      <div><dt>Accuracy</dt><dd id="sumAcc">–</dd></div>
+      <div><dt>Average reaction</dt><dd id="sumRt">–</dd></div>
+      <div><dt>Clash cost</dt><dd id="sumClash">–</dd></div>
+      <div><dt>Best streak</dt><dd id="sumStreak">0</dd></div>
+    </dl>
+    <button id="againBtn" class="big-btn">Play again ▶</button>
+    <button id="sumHome" class="ghost-btn">Home</button>
+  </div>
+</section>
+
+<!-- Settings -->
+<section id="settings" class="screen">
+  <div class="settings-head">
+    <button id="settingsBack" class="icon-btn" aria-label="Back">←</button>
+    <h2>Settings</h2>
+  </div>
+  <div class="settings-body">
+    <button id="openStats" class="wide-btn">📊 Stats</button>
+
+    <h3>Start level</h3>
+    <div id="levelGrid" class="level-grid"></div>
+    <p id="levelPickInfo" class="hint"></p>
+    <div id="levelDetail" class="level-detail"></div>
+    <p class="hint">Unlock the next level with 20 right answers at that level in one run. Levels 1 to 5 never take time away for a mistake.</p>
+
+    <h3>Options</h3>
+    <label class="toggle"><input type="checkbox" id="optSound"> Sounds</label>
+    <label class="toggle"><input type="checkbox" id="optHelp"> Colour help: a symbol on each ink and button <span class="sym-key">● ■ ▲ ★ ◆ ⬟</span></label>
+
+    <h3>Install the app</h3>
+    <button id="installBtn" class="wide-btn">📲 Install app</button>
+    <p id="installHint" class="hint"></p>
+
+    <h3>Reset</h3>
+    <button id="resetBtn" class="danger-btn">Reset stats</button>
+    <p class="hint">Clears scores, streaks, run history, practice time and unlocked levels.</p>
+
+    <h3>About</h3>
+    <p class="hint">Colour Clash trains attention: your brain reads words automatically, so naming the ink of a clashing word takes a moment of self-control (the Stroop effect). Later levels flip the rule between the ink and the word, which trains switching quickly between tasks.</p>
+    <p class="hint" id="offlineState">Checking offline status…</p>
+    <p><button id="rerunSetup" class="link-btn">Run setup again</button></p>
+  </div>
+</section>
+
+<!-- Stats -->
+<section id="stats" class="screen">
+  <div class="settings-head">
+    <button id="statsBack" class="icon-btn" aria-label="Back">←</button>
+    <h2>Stats</h2>
+  </div>
+  <div class="settings-body">
+    <div class="stat-tiles">
+      <div><b id="stBest">0</b><span>Best score</span></div>
+      <div><b id="stHigh">1</b><span>Highest level</span></div>
+      <div><b id="stStreak">0</b><span>Best streak</span></div>
+      <div><b id="stRuns">0</b><span>Runs</span></div>
+    </div>
+    <div class="stat-tiles">
+      <div><b id="stAcc">–</b><span>Accuracy</span></div>
+      <div><b id="stRt">–</b><span>Average reaction</span></div>
+      <div><b id="stClash">–</b><span>Clash cost</span></div>
+      <div><b id="stSwitch">–</b><span>Switch cost</span></div>
+    </div>
+    <p class="hint"><b>Clash cost</b> is how much slower you answer when the word and ink differ. <b>Switch cost</b> is how much slower the first card after a rule flip is. Both shrink with practice.</p>
+
+    <h3>Accuracy by rule</h3>
+    <div id="ruleBars" class="op-bars"></div>
+
+    <h3>Last 30 days</h3>
+    <div id="historyChart" class="history-chart"></div>
+    <p id="historyDetail" class="hint history-detail"></p>
+    <p id="historyTotals" class="hint"></p>
+
+    <h3>Recent runs</h3>
+    <table class="run-table">
+      <thead><tr><th>When</th><th>Score</th><th>Level</th><th>Right</th><th>Clash cost</th></tr></thead>
+      <tbody id="runRows"></tbody>
+    </table>
+    <p id="noRuns" class="hint">No runs yet. Press Play on the home screen.</p>
+  </div>
+</section>
+
+<!-- First-run setup -->
+<section id="setup" class="screen">
+  <div class="setup-card">
+    <p class="setup-step">How to play</p>
+    <h2>Tap the ink, not the word</h2>
+    <div class="mini-cards">
+      <div class="mini"><div class="mini-card"><span style="color:#FF5252">BLUE</span></div><div class="mini-ans">tap <b class="chip" style="background:#FF5252">Red</b></div></div>
+      <div class="mini"><div class="mini-card"><span style="color:#2FD27A">GREEN</span></div><div class="mini-ans">tap <b class="chip" style="background:#2FD27A">Green</b></div></div>
+    </div>
+    <ol class="how">
+      <li>A colour word appears, printed in an ink colour.</li>
+      <li>Tap the button with the colour of the <b>ink</b>. Keys 1 to 6 work too.</li>
+      <li>Right answers add time and points. Answer right again and again to build a streak 🔥</li>
+    </ol>
+    <button id="setupPractice" class="big-btn">Try 6 cards ▶</button>
+    <button id="setupSkip" class="link-btn">Skip</button>
+  </div>
+</section>
+
+<!-- Level-up popup -->
+<div id="levelOverlay" class="overlay">
+  <div class="overlay-card">
+    <div id="lvlEmoji" class="overlay-emoji">🎉</div>
+    <h2 id="lvlTitle">Level 2 unlocked!</h2>
+    <p id="lvlText"></p>
+    <div id="lvlExample" class="mini-cards" hidden></div>
+    <div class="ask-btns">
+      <button id="lvlGo" class="big-btn">Go to level 2</button>
+      <button id="lvlStay" class="ghost-btn">Stay on level 1</button>
+    </div>
+    <p class="key-hint">Enter: go · Esc: stay</p>
+  </div>
+</div>
+
+<!-- Yes / No popup (stop playing?, paused) -->
+<div id="askOverlay" class="overlay ask-overlay">
+  <div class="overlay-card">
+    <div id="askEmoji" class="overlay-emoji">⏸️</div>
+    <h2 id="askTitle">Paused</h2>
+    <p id="askText"></p>
+    <div class="ask-btns">
+      <button id="askYes" class="big-btn">Continue ▶</button>
+      <button id="askNo" class="ghost-btn" hidden>Stop</button>
+    </div>
+  </div>
+</div>
+
+<script src="levels.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
